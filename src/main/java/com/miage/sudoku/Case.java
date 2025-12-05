@@ -15,15 +15,6 @@ public class Case {
         this.fixe = fixe;
     }
 
-    public void setValeur(int valeur) {
-        if(!fixe) {
-            if (valeur < 0 || valeur > 9) {
-                throw new IllegalArgumentException("valeur out of range");
-            }
-            this.valeur = valeur;
-        }
-    }
-
     public String toString(){
         if(valeur != 0){
             return "|"+String.valueOf(valeur)+"|";
@@ -31,7 +22,17 @@ public class Case {
         return "| |";
     }
 
+    public void setValeur(int valeur){
+       if (!fixe) {
+           this.valeur = valeur;
+       }
+    }
+
     public int getValeur() {
         return valeur;
+    }
+
+    public boolean getFixe() {
+        return fixe;
     }
 }

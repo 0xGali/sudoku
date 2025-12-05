@@ -13,7 +13,10 @@ public class Grille {
     }
 
     public Grille(Case[] cases){
-        this.cases = cases;
+        this.cases = new Case[cases.length];
+        for(int i = 0; i < cases.length; i++){
+            this.cases[i] = new Case(cases[i].getValeur(),cases[i].getFixe());
+        }
         lignes = genererLignes(cases);
         colonnes = genererColonne(cases);
         carres = genererCarres(cases);
@@ -85,6 +88,14 @@ public class Grille {
         return s.toString();
     }
 
+    public int calculerScore(){
+        int score = 0;
+        for (int i = 0; i < 9; i++) {
+            score += lignes[i].calculerScore()+colonnes[i].calculerScore()+carres[i].calculerScore();
+        }
+        return score;
+    }
+
     //DEBUG
     //test carres et colonnes
     public String afficherCarres(){
@@ -103,13 +114,5 @@ public class Grille {
             s.append("\n");
         }
         return s.toString();
-    }
-
-    public int calculerScore(){
-        int score = 0;
-        for (int i = 0; i < 9; i++) {
-            score += lignes[i].calculerScore()+colonnes[i].calculerScore()+carres[i].calculerScore();
-        }
-        return score;
     }
 }

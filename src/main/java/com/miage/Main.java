@@ -7,8 +7,9 @@ public class Main {
     public static void main(String[] args) {
         String str = "000090005000002070245000000008027000709000402000160800000000519390800000600070000";
         Grille g = new Grille(str);
-        AlgorithmeGenetique ag = new AlgorithmeGenetique(g,10);
-        ag.remplirLesGrilles();
-        System.out.println(ag.grillesEtScores());
+        AlgorithmeGenetique ag = new AlgorithmeGenetique(g,7);
+        for(int i = 0; i<3;i++){
+            ag.generation();
+        }
     }
 }
