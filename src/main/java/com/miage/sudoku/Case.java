@@ -1,5 +1,7 @@
 package com.miage.sudoku;
 
+import java.util.Random;
+
 public class Case {
 
     private int valeur;
@@ -27,5 +29,12 @@ public class Case {
             return "|"+String.valueOf(valeur)+"|";
         }
         return "| |";
+    }
+
+    public void randomize(){
+        if(!fixe){
+            Random r = new Random();
+            valeur = r.nextInt(9)+1;
+        }
     }
 }

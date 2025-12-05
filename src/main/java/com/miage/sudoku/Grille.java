@@ -46,7 +46,7 @@ public class Grille {
             Case[] case_carre = new Case[9];
             for (int j = 0; j < 3; j++) {
                 for(int k = 0; k < 3; k++){
-                    case_carre[i] = cases[27*(i/3)+3*(i%3)+j*9+k];
+                    case_carre[3*j+k] = cases[27*(i/3)+3*(i%3)+j*9+k];
                 }
             }
             carres[i] = new Carre(i,case_carre);
@@ -71,6 +71,26 @@ public class Grille {
         StringBuilder s = new StringBuilder();
         for (int i = 0; i < 9; i++) {
             s.append(lignes[i].toString());
+            s.append("\n");
+        }
+        return s.toString();
+    }
+
+    //DEBUG
+    //test carres et colonnes
+    public String afficherCarres(){
+        StringBuilder s = new StringBuilder();
+        for (int i = 0; i < 9; i++) {
+            s.append(carres[i].toString());
+            s.append("\n");
+        }
+        return s.toString();
+    }
+
+    public String afficherColonnes(){
+        StringBuilder s = new StringBuilder();
+        for (int i = 0; i < 9; i++) {
+            s.append(colonnes[i].toString());
             s.append("\n");
         }
         return s.toString();

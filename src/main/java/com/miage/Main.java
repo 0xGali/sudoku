@@ -6,6 +6,7 @@ public class Main {
     public static void main(String[] args) {
         String str = "000090005000002070245000000008027000709000402000160800000000519390800000600070000";
         Grille g = new Grille(str);
-        System.out.println(g.toString());
+        System.out.println(g);
+        System.out.println(g.afficherColonnes());
     }
 }

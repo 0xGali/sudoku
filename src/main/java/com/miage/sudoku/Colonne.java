@@ -8,4 +8,13 @@ public class Colonne {
         this.numColonne = numLigne;
         this.cases = cases;
     }
+
+    public String toString(){
+        StringBuilder s = new StringBuilder();
+        for(int i = 0; i < 9; i++){
+            s.append(cases[i].toString());
+            s.append("\n");
+        }
+        return s.toString();
+    }
 }
