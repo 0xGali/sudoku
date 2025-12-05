@@ -9,6 +9,11 @@ public class Grille {
 
     public Grille(String str){
         cases = stringToCase(str);
+        new Grille(cases);
+    }
+
+    public Grille(Case[] cases){
+        this.cases = cases;
         lignes = genererLignes(cases);
         colonnes = genererColonne(cases);
         carres = genererCarres(cases);
@@ -67,6 +72,10 @@ public class Grille {
         return cases;
     }
 
+    public Case[] getCases(){
+        return cases;
+    }
+
     public String toString(){
         StringBuilder s = new StringBuilder();
         for (int i = 0; i < 9; i++) {
@@ -94,5 +103,13 @@ public class Grille {
             s.append("\n");
         }
         return s.toString();
+    }
+
+    public int calculerScore(){
+        int score = 0;
+        for (int i = 0; i < 9; i++) {
+            score += lignes[i].calculerScore()+colonnes[i].calculerScore()+carres[i].calculerScore();
+        }
+        return score;
     }
 }

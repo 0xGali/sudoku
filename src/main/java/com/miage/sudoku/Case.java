@@ -31,10 +31,7 @@ public class Case {
         return "| |";
     }
 
-    public void randomize(){
-        if(!fixe){
-            Random r = new Random();
-            valeur = r.nextInt(9)+1;
-        }
+    public int getValeur() {
+        return valeur;
     }
 }

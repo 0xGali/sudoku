@@ -17,4 +17,18 @@ public class Colonne {
         }
         return s.toString();
     }
+
+    public int calculerScore(){
+        int score = 0;
+        for (int i=1; i<10; i++){
+            boolean alreadyFound = false;
+            for (int j=0; j<9; j++){
+                if(cases[j].getValeur() == i && !alreadyFound){
+                    score++;
+                    alreadyFound = true;
+                }
+            }
+        }
+        return score;
+    }
 }
